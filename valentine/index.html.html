@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sneha 👀</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: #1b1b2f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* Background cats */
+  .bg-cat {
+    position: absolute;
+    z-index: 0;
+    width: 150px; /* big */
+    opacity: 0.5; /* semi-transparent so text is readable */
+  }
+
+  .box {
+    background: rgba(42,42,64,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 340px;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background: #555;
+    color: white;
+    position: absolute;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    animation: fall 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh); }
+  }
+
+  video {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background big cats -->
+<img src="cat1.png" class="bg-cat" style="top: 50px; left: 20px;">
+<img src="cat2.png" class="bg-cat" style="bottom: 50px; right: 30px;">
+<img src="cat3.png" class="bg-cat" style="top: 200px; right: 100px;">
+
+<!-- Sounds -->
+<audio id="pop" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="yay" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-chime-2014.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="bgm" src="bgm.mp3" preload="auto"></audio>
+
+<!-- STEP 1 -->
+<div class="box" id="s1">
+  <h2>Hey Sneha 👀</h2>
+  <p>This message is officially for you.</p>
+  <button class="yes" onclick="go(1)">Continue 😌</button>
+</div>
+
+<!-- STEP 2: Flirty/funny -->
+<div class="box hidden" id="s2">
+  <h2>Quick Question 😏</h2>
+  <p>If I were right next to you… would you… squeeze my hand or steal a kiss? 😘</p>
+  <button class="yes" onclick="go(2)">Squeeze my hand 😄</button>
+  <button class="yes" onclick="go(2)">Steal a kiss 😘</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="box hidden" id="s3">
+  <h2>Important 🤔</h2>
+  <p>If someone shares snacks with you…</p>
+  <p>Is that true love?</p>
+  <button class="yes" onclick="go(3)">100% YES 💯</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="box hidden" id="s4">
+  <h2>Another One 😎</h2>
+  <p>Who’s cooler?</p>
+  <button class="yes" onclick="go(4)">Sneha 😌</button>
+  <button class="yes" onclick="go(4)">Still Sneha 😎</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="box hidden" id="s5">
+  <h2>Be Honest 🙃</h2>
+  <p>Do you like surprises?</p>
+  <button class="yes" onclick="go(5)">Yes 💖</button>
+</div>
+
+<!-- STEP 6 -->
+<div class="box hidden" id="s6">
+  <h2>Almost There 😳</h2>
+  <p>Ready for a slightly dramatic question?</p>
+  <button class="yes" onclick="go(6)">Okay 😬</button>
+</div>
+
+<!-- STEP 7 -->
+<div class="box hidden" id="s7">
+  <h2>Moment of Truth 💘</h2>
+  <p>Sneha Budhathoki…</p>
+  <h3>Will you be my Valentine? ❤️</h3>
+  <button class="yes" onclick="accept()">YES 💖</button>
+  <button class="no" id="noBtn" onmouseover="runAway()">NO 🙃</button>
+</div>
+
+<!-- FINAL STEP WITH VIDEO -->
+<div class="box hidden" id="s8">
+  <h1>YAAAAAY 🎉💘</h1>
+  <p>Best decision ever 😎</p>
+  <h2>❤️ Piyush + Sneha ❤️</h2>
+
+  <video id="finalVideo" src="us.mp4" loop playsinline></video>
+
+  <p style="margin-top:10px;">Our favorite moment 💖</p>
+</div>
+
+<script>
+function playSound(id){
+  const sound=document.getElementById(id);
+  sound.currentTime=0;
+  sound.play().catch(()=>{});
+}
+
+function go(n){
+  playSound("pop");
+  document.getElementById("s"+n).classList.add("hidden");
+  document.getElementById("s"+(n+1)).classList.remove("hidden");
+}
+
+function runAway(){
+  const btn=document.getElementById("noBtn");
+  btn.style.top=Math.random()*80+"vh";
+  btn.style.left=Math.random()*80+"vw";
+}
+
+function accept(){
+  playSound("yay");
+  s7.classList.add("hidden");
+  s8.classList.remove("hidden");
+
+  startHearts();
+
+  const vid=document.getElementById("finalVideo");
+  vid.play().catch(()=>console.log("Video autoplay blocked"));
+
+  const music=document.getElementById("bgm");
+  music.play().catch(()=>console.log("Music autoplay blocked"));
+}
+
+// Falling hearts + cat images
+function startHearts(){
+  const catImages=["cat1.png","cat2.png","cat3.png"];
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    if(Math.random()<0.3){
+      const img=document.createElement("img");
+      img.src=catImages[Math.floor(Math.random()*catImages.length)];
+      img.style.width="25px";
+      img.style.position="absolute";
+      h.appendChild(img);
+    } else {
+      h.innerHTML="❤️";
+    }
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },300);
+}
+</script>
+
+</body>
+</html>
